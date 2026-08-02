@@ -1,0 +1,379 @@
+# =============================================================================
+# Authorized Web Security Scanner
+# Git ignore rules
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Environment variables and secrets
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+*.secret
+*.secrets
+secrets.json
+credentials.json
+service-account.json
+service_account.json
+
+# Private keys and certificates
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+*.der
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python package managers and caches
+pip-wheel-metadata/
+.pip-cache/
+.uv-cache/
+.poetry-cache/
+.python-version
+
+# Keep dependency lockfiles committed.
+# Do not ignore poetry.lock, uv.lock, Pipfile.lock, or requirements lockfiles.
+
+# -----------------------------------------------------------------------------
+# Django
+# -----------------------------------------------------------------------------
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+media/
+backend/media/
+staticfiles/
+backend/staticfiles/
+
+# Django generated secret files
+backend/.env
+backend/.env.*
+!backend/.env.example
+!backend/.env.*.example
+
+# -----------------------------------------------------------------------------
+# Celery
+# -----------------------------------------------------------------------------
+celerybeat-schedule
+celerybeat.pid
+celerybeat-schedule.db
+celerybeat-schedule.dat
+celerybeat-schedule.dir/
+celery.pid
+
+# -----------------------------------------------------------------------------
+# Node.js / React / Vite
+# -----------------------------------------------------------------------------
+node_modules/
+frontend/node_modules/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+.pnpm-store/
+.npm/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# Frontend build output
+dist/
+frontend/dist/
+build/
+frontend/build/
+
+# Vite and frontend caches
+.vite/
+frontend/.vite/
+.eslintcache
+.stylelintcache
+.parcel-cache/
+.turbo/
+.next/
+.nuxt/
+.svelte-kit/
+
+# Frontend environment files
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+!frontend/.env.*.example
+
+# Keep package lockfiles committed.
+# Do not ignore package-lock.json, yarn.lock, or pnpm-lock.yaml.
+
+# -----------------------------------------------------------------------------
+# Tests and coverage
+# -----------------------------------------------------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+coverage.json
+pytest-report.xml
+
+.tox/
+.nox/
+.hypothesis/
+
+frontend/coverage/
+coverage/
+.nyc_output/
+
+playwright-report/
+test-results/
+blob-report/
+frontend/playwright-report/
+frontend/test-results/
+
+# Temporary test databases and artifacts
+test-db/
+tmp-test-data/
+test-artifacts/
+artifacts/
+
+# -----------------------------------------------------------------------------
+# Type checking and analysis
+# -----------------------------------------------------------------------------
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+.pyre/
+.pytype/
+.ruff_cache/
+.pyright/
+
+# -----------------------------------------------------------------------------
+# Generated scanner and report files
+# -----------------------------------------------------------------------------
+generated-reports/
+reports/
+private-reports/
+report-output/
+
+backend/generated-reports/
+backend/private-reports/
+backend/report-output/
+
+var/reports/
+var/scans/
+var/tmp/
+
+*.pdf.tmp
+*.report.tmp
+
+# Do not ignore documentation PDFs intentionally committed to docs/.
+
+# -----------------------------------------------------------------------------
+# Database dumps and backups
+# -----------------------------------------------------------------------------
+*.sql
+*.sql.gz
+*.dump
+*.backup
+*.bak
+
+database-backups/
+backups/
+
+# -----------------------------------------------------------------------------
+# Logs and runtime files
+# -----------------------------------------------------------------------------
+logs/
+*.log.*
+*.pid
+*.pid.lock
+*.sock
+
+runtime/
+run/
+tmp/
+temp/
+
+# -----------------------------------------------------------------------------
+# Docker local overrides and data
+# -----------------------------------------------------------------------------
+docker-compose.override.yml
+compose.override.yml
+
+.docker/
+docker-data/
+postgres-data/
+redis-data/
+
+# -----------------------------------------------------------------------------
+# IDE and editor files
+# -----------------------------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
+
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+
+*.code-workspace
+
+# Vim
+*.swp
+*.swo
+*.swn
+*~
+.vim/
+
+# Emacs
+\#*\#
+.\#*
+
+# -----------------------------------------------------------------------------
+# Operating-system files
+# -----------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# -----------------------------------------------------------------------------
+# Archive and temporary files
+# -----------------------------------------------------------------------------
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+*.tmp
+*.temp
+*.cache
+*.orig
+*.rej
+
+# -----------------------------------------------------------------------------
+# Local certificates and HTTPS development files
+# -----------------------------------------------------------------------------
+certs/local/
+certificates/local/
+.local-certs/
+
+# -----------------------------------------------------------------------------
+# Cloud and deployment provider local state
+# -----------------------------------------------------------------------------
+.vercel/
+.netlify/
+.wrangler/
+.serverless/
+.firebase/
+.supabase/.temp/
+
+# Terraform, if introduced later
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Do not ignore Terraform lockfiles if Terraform is intentionally added.
+# .terraform.lock.hcl should be committed.
+
+# -----------------------------------------------------------------------------
+# Security scanning output
+# -----------------------------------------------------------------------------
+bandit-report.*
+safety-report.*
+pip-audit-report.*
+npm-audit-report.*
+semgrep-report.*
+secret-scan-report.*
+trivy-report.*
+
+# -----------------------------------------------------------------------------
+# Local tool and agent scratch data
+# -----------------------------------------------------------------------------
+.codex-local/
+.ai-scratch/
+.agent-scratch/
+scratch/
+workspace-temp/
+
+# Keep AGENTS.md and approved repository agent instructions committed.
+
+# -----------------------------------------------------------------------------
+# Miscellaneous
+# -----------------------------------------------------------------------------
+*.local
+*.local.json
+*.local.yaml
+*.local.yml
+
+notes.private.*
+private-notes.*
+
+# Prevent accidental commits of files commonly used for production secrets.
+production.env
+staging.env
+development.env
