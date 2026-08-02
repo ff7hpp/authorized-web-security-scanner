@@ -1905,6 +1905,8 @@ The following remain open:
 18. Whether Server-Sent Events are added after polling.
 19. Exact data-retention periods.
 20. Exact active-detector architecture.
+21. Codex, ChatGPT, Claude, and other AI coding agents are development tools only and are not runtime dependencies of the production application.
+22. Scanner detectors and target-verification implementations must not create outbound network clients directly. All target-facing network requests must pass through the centralized Safe Transport Gateway.
 
 These decisions will be recorded in Architecture Decision Records.
 
@@ -1982,3 +1984,5 @@ It will define:
 - Deletion behavior.
 - Retention behavior.
 - Audit relationships.
+
+
