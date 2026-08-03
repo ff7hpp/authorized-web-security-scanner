@@ -26,6 +26,19 @@ class ActiveUserPermission(AuthenticatedPermission):
         return super().has_permission(request, view) and bool(request.user.is_active)
 
 
+class EmailVerifiedPermission(ActiveUserPermission):
+    """Allow only active accounts with a confirmed email address."""
+
+    message = "Email verification is required."
+
+    def has_permission(self, request: Request, view: Any) -> bool:
+        return bool(
+            super().has_permission(request, view)
+            and getattr(request.user, "email_verified_at", None)
+            and getattr(request.user, "account_status", None) == "active"
+        )
+
+
 class StaffPermission(ActiveUserPermission):
     """Allow only active staff users."""
 

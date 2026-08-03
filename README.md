@@ -2,8 +2,9 @@
 
 A defensive web security platform for assessing websites and web applications that the user owns or is explicitly authorized to test.
 
-> **Current status:** Phase 1 repository foundation is complete. Phase 2 backend core
-> infrastructure is under development; product workflows remain planned and not implemented.
+> **Current status:** Phase 1 repository foundation and Phase 2 backend core infrastructure
+> are complete. Phase 3 authentication and user-account workflows are implemented; scanner
+> product workflows remain planned and disabled.
 
 ---
 
@@ -369,11 +370,12 @@ Some directories do not exist yet because implementation has not started.
 - Common API, error, request-ID, logging, pagination, permission, and service interfaces.
 - Backend and frontend test tooling.
 - Initial GitHub Actions workflow.
+- Authentication and account lifecycle APIs with hashed one-time tokens and revocable refresh sessions.
+- Minimum frontend authentication pages and protected-route foundation.
 
 ### Not Yet Implemented
 
 - Domain model migrations beyond the minimal custom-user foundation.
-- Authentication.
 - Target verification.
 - Safe Transport Gateway.
 - Scanner engine.

@@ -3,6 +3,7 @@
 from .base import (
     ActiveUserPermission,
     AuthenticatedPermission,
+    EmailVerifiedPermission,
     OwnerPermission,
     StaffPermission,
 )
@@ -10,6 +11,7 @@ from .base import (
 __all__ = [
     "ActiveUserPermission",
     "AuthenticatedPermission",
+    "EmailVerifiedPermission",
     "OwnerPermission",
     "StaffPermission",
 ]

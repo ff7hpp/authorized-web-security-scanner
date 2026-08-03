@@ -144,7 +144,21 @@ REST_FRAMEWORK = {
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
     "DEFAULT_PAGINATION_CLASS": "common.pagination.StandardPagination",
     "EXCEPTION_HANDLER": "common.errors.handler.exception_handler",
+    "DEFAULT_AUTHENTICATION_CLASSES": ["apps.accounts.authentication.JWTAuthentication"],
 }
+
+AUTH_ACCESS_TOKEN_SECONDS = env_int("AUTH_ACCESS_TOKEN_SECONDS", 600)
+AUTH_REFRESH_TOKEN_SECONDS = env_int("AUTH_REFRESH_TOKEN_SECONDS", 60 * 60 * 24 * 14)
+AUTH_EMAIL_VERIFICATION_TOKEN_SECONDS = env_int(
+    "AUTH_EMAIL_VERIFICATION_TOKEN_SECONDS", 60 * 60 * 24
+)
+AUTH_PASSWORD_RESET_TOKEN_SECONDS = env_int("AUTH_PASSWORD_RESET_TOKEN_SECONDS", 60 * 60)
+AUTH_TERMS_VERSION = env("AUTH_TERMS_VERSION", "2026-01")
+AUTH_REFRESH_COOKIE_NAME = "refresh_token"
+AUTH_REFRESH_COOKIE_PATH = "/api/v1/auth/"
+AUTH_RATE_LIMITER = "common.services.rate_limits.NoOpRateLimiter"
+AUDIT_RECORDER = "common.services.audit.NoOpAuditRecorder"
+ACTIVE_SCANNING_ENABLED = env_bool("ACTIVE_SCANNING_ENABLED", False)
 
 REDIS_URL = env("REDIS_URL", "redis://localhost:6379/0")
 HEALTH_CHECK_REDIS = env_bool("HEALTH_CHECK_REDIS", True)
