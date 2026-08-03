@@ -2,7 +2,9 @@
 
 A defensive web security platform for assessing websites and web applications that the user owns or is explicitly authorized to test.
 
-> **Current status:** Planning baseline complete. Application implementation has not started yet.
+> **Current status:** Phase 1 repository foundation is in progress. Initial backend,
+> frontend, local infrastructure, and CI scaffolding exist; product workflows are
+> still planned and not implemented.
 
 ---
 
@@ -358,11 +360,19 @@ Some directories do not exist yet because implementation has not started.
 - Repository secret-exclusion baseline.
 - Environment-variable template.
 
+### Foundation Created
+
+- Django backend skeleton.
+- React and Vite frontend shell.
+- PostgreSQL and Redis Docker Compose services.
+- Celery initialization.
+- Health endpoints.
+- Backend and frontend test tooling.
+- Initial GitHub Actions workflow.
+
 ### Not Yet Implemented
 
-- Backend application.
-- Frontend application.
-- PostgreSQL migrations.
+- Domain model migrations beyond the minimal custom-user foundation.
 - Authentication.
 - Target verification.
 - Safe Transport Gateway.
@@ -375,8 +385,6 @@ Some directories do not exist yet because implementation has not started.
 ---
 
 ## Local Development
-
-Local-development commands will be added during Repository Foundation.
 
 The planned local services are:
 
@@ -393,6 +401,23 @@ The repository will later support a workflow similar to:
 ```bash
 cp .env.example .env
 docker compose up -d postgres redis
+```
+
+Backend setup:
+
+```bash
+cd backend
+uv sync --all-groups
+uv run python manage.py check
+uv run pytest
+```
+
+Frontend setup:
+
+```bash
+cd frontend
+npm install
+npm run dev
 ```
 
 Do not use the placeholder environment configuration in production.
