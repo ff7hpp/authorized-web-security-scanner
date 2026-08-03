@@ -1,0 +1,55 @@
+[project]
+name = "authorized-web-security-scanner-backend"
+version = "0.1.0"
+description = "Django backend foundation for the Authorized Web Security Scanner."
+requires-python = ">=3.12"
+dependencies = [
+    "celery>=5.5,<6.0",
+    "django>=5.2,<6.0",
+    "django-cors-headers>=4.7,<5.0",
+    "djangorestframework>=3.16,<4.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "redis>=5.2,<7.0",
+]
+
+[dependency-groups]
+dev = [
+    "django-stubs[compatible-mypy]>=5.2,<6.0",
+    "djangorestframework-stubs>=3.16,<4.0",
+    "mypy>=1.17,<2.0",
+    "pytest>=8.4,<9.0",
+    "pytest-django>=4.11,<5.0",
+    "ruff>=0.12,<1.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ"]
+ignore = ["DJ008"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py", "*_test.py"]
+testpaths = ["tests", "apps"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_decorators = false
+
+[[tool.mypy.overrides]]
+module = ["config.settings.*"]
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = ["celery", "celery.*"]
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
