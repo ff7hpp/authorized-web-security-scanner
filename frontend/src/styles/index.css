@@ -17,3 +17,91 @@
 body {
   margin: 0;
 }
+
+button,
+input {
+  font: inherit;
+}
+
+.auth-page {
+  align-items: center;
+  background: #08111f;
+  color: #edf5ff;
+  display: flex;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.auth-panel {
+  margin: auto;
+  max-width: 28rem;
+  width: 100%;
+}
+
+.auth-panel h1 {
+  font-size: 2rem;
+  margin: 0.5rem 0 2rem;
+}
+
+.auth-eyebrow {
+  color: #67e8f9;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.auth-panel form {
+  display: grid;
+  gap: 1rem;
+}
+
+.auth-panel label {
+  display: grid;
+  font-weight: 600;
+  gap: 0.45rem;
+}
+
+.auth-panel .check {
+  align-items: center;
+  display: flex;
+  font-weight: 400;
+}
+
+.auth-panel input {
+  background: #fff;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  color: #111827;
+  min-height: 2.6rem;
+  padding: 0 0.75rem;
+}
+
+.auth-panel button {
+  background: #0891b2;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  min-height: 2.6rem;
+  padding: 0 1rem;
+}
+
+.auth-panel button:focus-visible,
+.auth-panel input:focus-visible,
+.auth-panel a:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+.auth-panel a {
+  color: #67e8f9;
+  margin-right: 1rem;
+}
+
+.auth-error {
+  background: #7f1d1d;
+  border: 1px solid #fca5a5;
+  border-radius: 4px;
+  padding: 0.75rem;
+}
