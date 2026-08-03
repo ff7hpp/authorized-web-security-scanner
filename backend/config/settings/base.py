@@ -63,6 +63,7 @@ def database_from_url(database_url: str) -> dict[str, object]:
 
 SECRET_KEY = env("DJANGO_SECRET_KEY", "local-development-secret-replace-me")
 DEBUG = env_bool("DJANGO_DEBUG", False)
+ENVIRONMENT = env("APP_ENV", env("DJANGO_ENVIRONMENT", "local"))
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 
 INSTALLED_APPS = [
@@ -79,6 +80,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "common.middleware.request_id.RequestIDMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -140,6 +142,8 @@ CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS", "http://localhost:5173")
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+    "DEFAULT_PAGINATION_CLASS": "common.pagination.StandardPagination",
+    "EXCEPTION_HANDLER": "common.errors.handler.exception_handler",
 }
 
 REDIS_URL = env("REDIS_URL", "redis://localhost:6379/0")
@@ -160,10 +164,7 @@ LOGGING = {
     "disable_existing_loggers": False,
     "formatters": {
         "json": {
-            "format": (
-                '{"level":"%(levelname)s","logger":"%(name)s",'
-                '"message":"%(message)s","timestamp":"%(asctime)s"}'
-            )
+            "()": "common.logging.formatters.JSONFormatter",
         }
     },
     "handlers": {
