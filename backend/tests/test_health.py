@@ -3,6 +3,8 @@ from __future__ import annotations
 import pytest
 from django.test import Client
 
+from common.middleware.request_id import REQUEST_ID_HEADER
+
 
 @pytest.mark.django_db
 def test_liveness_endpoint_returns_ok(client: Client) -> None:
@@ -10,6 +12,7 @@ def test_liveness_endpoint_returns_ok(client: Client) -> None:
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+    assert response[REQUEST_ID_HEADER]
 
 
 @pytest.mark.django_db

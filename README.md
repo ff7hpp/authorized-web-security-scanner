@@ -2,9 +2,8 @@
 
 A defensive web security platform for assessing websites and web applications that the user owns or is explicitly authorized to test.
 
-> **Current status:** Phase 1 repository foundation is in progress. Initial backend,
-> frontend, local infrastructure, and CI scaffolding exist; product workflows are
-> still planned and not implemented.
+> **Current status:** Phase 1 repository foundation is complete. Phase 2 backend core
+> infrastructure is under development; product workflows remain planned and not implemented.
 
 ---
 
@@ -367,6 +366,7 @@ Some directories do not exist yet because implementation has not started.
 - PostgreSQL and Redis Docker Compose services.
 - Celery initialization.
 - Health endpoints.
+- Common API, error, request-ID, logging, pagination, permission, and service interfaces.
 - Backend and frontend test tooling.
 - Initial GitHub Actions workflow.
 
@@ -562,6 +562,11 @@ The first coding phase will create:
 - Continuous integration.
 
 Scanner detectors will not be implemented in the first phase.
+
+Phase 2 — Backend Core and Common Infrastructure adds reusable API contracts,
+request correlation, safe diagnostics, pagination, permissions, configuration
+validation, transaction helpers, and test factories. It does not implement
+authentication or scanner workflows.
 
 ---
 
